@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>PentestHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <!-- <div class="logo">
+      <div class="logo-mark"><i class="ti ti-shield-check"></i></div>
+      <div>
+        <div class="logo-name">PentestHub</div>
+        <div class="logo-badge">Security Research Platform</div>
+      </div>
+    </div> -->
+    <a href="indexx.html" class="revirse-link">
+      <div class="logo">
+        <div class="logo-mark"><i class="ti ti-shield-check"></i></div>
+        <div>
+          <div class="logo-name">PentestHub</div>
+          <div class="logo-badge">Security Research Platform</div>
+        </div>
+      </div>
+    </a>
+
+    <div class="search" id="search-bar"><i class="ti ti-search"></i><span>Search checklists, labs,
+        vulns…</span><kbd>⌘K</kbd></div>
+    <div class="breadcrumb" id="breadcrumb"><i class="ti ti-chevron-right"></i><span class="bc-page"
+        id="bc-text">Dashboard</span></div>
+    <div class="top-right">
+      <button class="quick-add" id="quick-add-btn"><i class="ti ti-plus"></i> New Note</button>
+      <div class="icon-btn" id="bell-btn"><i class="ti ti-bell"></i>
+        <div class="ndot"></div>
+      </div>
+      <div class="av-btn" onclick="go('settings')">AM</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="nav">
+        <div class="ni on" id="ni-dashboard" onclick="go('dashboard')"><i class="ti ti-layout-dashboard"></i> Dashboard
+        </div>
+        <div class="ni" id="ni-web" onclick="go('web')"><i class="ti ti-world"></i> Web Checklist</div>
+        <div class="ni mob-accent" id="ni-mobile" onclick="go('mobile')"><i class="ti ti-device-mobile"></i> Mobile
+          Checklist</div>
+        <div class="ni" id="ni-ctf" onclick="go('ctf')"><i class="ti ti-flag"></i> CTF Labs <span class="nbadge">21
+            flags</span></div>
+        <div class="ni" id="ni-path" onclick="go('path')"><i class="ti ti-road"></i> Learning Path</div>
+        <div class="ni" id="ni-notes" onclick="go('notes')"><i class="ti ti-notes"></i> Attack Notes</div>
+        <div class="ni" id="ni-ai" onclick="go('ai')"><i class="ti ti-robot"></i> AI Assistant</div>
+        <div class="ni" id="ni-settings" onclick="go('settings')"><i class="ti ti-settings"></i> Settings</div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="user-card" onclick="go('settings')">
+          <div class="uav">AM</div>
+          <div>
+            <div class="uname">Amir</div>
+            <div class="urole">Bug Bounty Hunter</div>
+          </div>
+          <i class="ti ti-chevron-right uarrow"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="center" id="center">
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <div class="page active" id="pg-dashboard">
+        <div>
+          <div style="font-size:20px;font-weight:700;color:var(--text);">Welcome back, Amir 👋</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Keep pushing. Every vuln found is a skill
+            gained.</div>
+        </div>
+
+        <!-- HERO STATS -->
+        <div class="stats-hero-row">
+          <!-- STREAK = hero card -->
+          <div class="stat hero">
+            <div class="streak-fire">🔥</div>
+            <div class="stat-lbl">Current streak</div>
+            <div class="stat-val">14 days</div>
+            <div class="stat-sub" style="color:#f87171;font-weight:500;">Personal best! Keep it up</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon" style="background:#1a1840;"><i class="ti ti-checklist" style="color:var(--ac2);"></i>
+            </div>
+            <div class="stat-lbl">Checklist progress</div>
+            <div class="stat-val">68%</div>
+            <div class="stat-sub" style="color:var(--green);">+5% this week</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon" style="background:var(--amber-bg);"><i class="ti ti-flag"
+                style="color:var(--amber);"></i></div>
+            <div class="stat-lbl">CTF flags found</div>
+            <div class="stat-val">14/21</div>
+            <div class="stat-sub" style="color:var(--amber);">7 remaining</div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon" style="background:var(--green-bg);"><i class="ti ti-code-circle"
+                style="color:var(--green);"></i></div>
+            <div class="stat-lbl">Code reviews done</div>
+            <div class="stat-val">8</div>
+            <div class="stat-sub" style="color:var(--green);">23 vulns found</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-chart-bar"></i> Progress overview</div>
+            </div>
+            <div class="card-body">
+              <div class="pr-row"><span class="pr-lbl">Web Checklist</span>
+                <div class="pr-wrap">
+                  <div class="pr-bar" data-w="70"></div>
+                </div><span class="pr-pct">70%</span>
+              </div>
+              <div class="pr-row"><span class="pr-lbl">Mobile Checklist</span>
+                <div class="pr-wrap">
+                  <div class="pr-bar mob" data-w="45"></div>
+                </div><span class="pr-pct">45%</span>
+              </div>
+              <div class="pr-row"><span class="pr-lbl">CTF — CorpHR</span>
+                <div class="pr-wrap">
+                  <div class="pr-bar" data-w="67"></div>
+                </div><span class="pr-pct">67%</span>
+              </div>
+              <div class="pr-row" style="margin-bottom:0;"><span class="pr-lbl">Learning Path</span>
+                <div class="pr-wrap">
+                  <div class="pr-bar" data-w="55"></div>
+                </div><span class="pr-pct">55%</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-activity"></i> Recent activity</div>
+            </div>
+            <div class="card-body">
+              <div class="act-row">
+                <div class="act-ico" style="background:var(--red-bg);"><i class="ti ti-flag" style="color:#f87171;"></i>
+                </div>
+                <div>
+                  <div class="act-name">Found flag — JWT Algorithm Confusion</div>
+                  <div class="act-sub">CTF · 2h ago</div>
+                </div>
+              </div>
+              <div class="act-row">
+                <div class="act-ico" style="background:var(--ac3);"><i class="ti ti-robot"
+                    style="color:var(--ac2);"></i></div>
+                <div>
+                  <div class="act-name">Code review — 4 vulns found</div>
+                  <div class="act-sub">AI Assistant · 5h ago</div>
+                </div>
+              </div>
+              <div class="act-row">
+                <div class="act-ico" style="background:var(--green-bg);"><i class="ti ti-check"
+                    style="color:var(--green);"></i></div>
+                <div>
+                  <div class="act-name">Completed Auth section — Web Checklist</div>
+                  <div class="act-sub">Checklist · 1d ago</div>
+                </div>
+              </div>
+              <div class="act-row">
+                <div class="act-ico" style="background:var(--amber-bg);"><i class="ti ti-notes"
+                    style="color:var(--amber);"></i></div>
+                <div>
+                  <div class="act-name">New attack note — anduril.com CORS</div>
+                  <div class="act-sub">Attack Notes · 2d ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ WEB CHECKLIST ═══ -->
+      <div class="page" id="pg-web">
+        <div>
+          <div style="font-size:18px;font-weight:700;color:var(--text);">Web Pentest Checklist</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:3px;" id="web-progress-text">Loading…</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input id="web-search" class="inp" placeholder="🔍 Search vulnerabilities…"
+            style="width:220px;font-size:11px;padding:6px 12px;">
+          <div class="w-filters">
+            <button class="w-filter-btn active" onclick="setWebFilter('all',this)">ALL</button>
+            <button class="w-filter-btn" onclick="setWebFilter('critical',this)">CRITICAL</button>
+            <button class="w-filter-btn" onclick="setWebFilter('high',this)">HIGH</button>
+            <button class="w-filter-btn" onclick="setWebFilter('medium',this)">MEDIUM</button>
+            <button class="w-filter-btn" onclick="setWebFilter('unchecked',this)">TODO</button>
+          </div>
+          <button class="w-reset-btn"
+            onclick="if(confirm('Reset all?')){localStorage.removeItem('ph_web');location.reload();}">↺ Reset</button>
+        </div>
+        <div id="web-checklist-container"></div>
+      </div>
+
+      <!-- ═══ MOBILE CHECKLIST ═══ -->
+      <div class="page mob-page" id="pg-mobile">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:18px;font-weight:700;color:var(--text);">Mobile Pentest Checklist</div>
+            <div style="font-size:11px;color:var(--mob-ac2);margin-top:3px;display:flex;align-items:center;gap:5px;"
+              id="android-progress-text"><i class="ti ti-device-mobile" style="font-size:12px;"></i> Android</div>
+          </div>
+          <input id="android-search" class="inp" placeholder="🔍 ابحث في الـ checklist…"
+            style="width:200px;font-size:11px;padding:6px 12px;">
+        </div>
+        <div id="android-checklist-container"></div>
+      </div>
+
+      <!-- ═══ CTF ═══ -->
+      <div class="page" id="pg-ctf">
+        <div style="font-size:18px;font-weight:700;color:var(--text);">CTF Labs</div>
+        <div class="two-col">
+          <div class="ctf-card">
+            <div class="ctf-header">
+              <div class="ctf-badge" style="background:var(--amber-bg);color:var(--amber);">Active</div>
+              <div class="ctf-name">CorpHR — Corporate HR Portal</div>
+              <div class="ctf-desc">Full-stack web app with auth, admin panel, file upload, and GraphQL API. 8 flags
+                hidden across the stack.</div>
+            </div>
+            <div class="ctf-footer">
+              <span class="ctf-flags"><i class="ti ti-flag" style="font-size:10px;"></i> 5 / 8 flags</span>
+              <span class="ctf-diff" style="color:var(--amber);">Medium</span>
+            </div>
+          </div>
+          <div class="ctf-card">
+            <div class="ctf-header">
+              <div class="ctf-badge" style="background:var(--red-bg);color:#f87171;">Hard</div>
+              <div class="ctf-name">BankSim — Banking API</div>
+              <div class="ctf-desc">REST + SOAP hybrid banking backend. Race conditions, IDOR chains, and JWT forgery
+                opportunities.</div>
+            </div>
+            <div class="ctf-footer">
+              <span class="ctf-flags"><i class="ti ti-flag" style="font-size:10px;"></i> 3 / 7 flags</span>
+              <span class="ctf-diff" style="color:#f87171;">Hard</span>
+            </div>
+          </div>
+          <div class="ctf-card" style="opacity:.55;pointer-events:none;">
+            <div class="ctf-header">
+              <div class="ctf-badge" style="background:var(--border2);color:var(--muted);">Locked</div>
+              <div class="ctf-name">MobileBank — Android App</div>
+              <div class="ctf-desc">Unlock by completing CorpHR with 6+ flags.</div>
+            </div>
+            <div class="ctf-footer">
+              <span class="ctf-flags"><i class="ti ti-lock" style="font-size:10px;"></i> 0 / 6 flags</span>
+              <span class="ctf-diff" style="color:var(--muted);">Expert</span>
+            </div>
+          </div>
+          <div class="ctf-card">
+            <div class="ctf-header">
+              <div class="ctf-badge" style="background:var(--green-bg);color:var(--green);">Completed</div>
+              <div class="ctf-name">ReconLab — OSINT Challenge</div>
+              <div class="ctf-desc">Subdomain takeover, leaked credentials, and OSINT chains. 6 / 6 flags found.</div>
+            </div>
+            <div class="ctf-footer">
+              <span class="ctf-flags"><i class="ti ti-flag" style="font-size:10px;"></i> 6 / 6 flags</span>
+              <span class="ctf-diff" style="color:var(--green);">Easy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ LEARNING PATH ═══ -->
+      <div class="page" id="pg-path">
+        <div style="font-size:18px;font-weight:700;color:var(--text);">Learning Path</div>
+        <div
+          style="background:var(--ac3);border:1px solid var(--ac4);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:10px;">
+          <i class="ti ti-robot" style="font-size:16px;color:var(--ac2);flex-shrink:0;"></i>
+          <span style="font-size:11px;color:#9b97e0;">You're 72% through Auth & Session Attacks. Finish the JWT
+            confusion lab to unlock Business Logic.</span>
+        </div>
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-title"><i class="ti ti-road"></i> Bug Bounty Hunter path</div><span class="card-action"
+              style="color:var(--green);">Active</span>
+          </div>
+          <div class="card-body">
+            <div class="path-step">
+              <div class="step-num done">1</div>
+              <div style="flex:1;">
+                <div class="step-title">Recon & Enumeration</div>
+                <div class="step-desc">Subdomain takeover, OSINT, JS analysis, fingerprinting</div>
+                <div class="step-tags"><span class="step-tag done">Amass</span><span
+                    class="step-tag done">Subfinder</span><span class="step-tag done">secrets_hunter</span></div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div class="pr-wrap" style="width:70px;">
+                  <div class="pr-bar" data-w="100"></div>
+                </div>
+                <div style="font-size:9px;color:var(--green);margin-top:3px;">100%</div>
+              </div>
+            </div>
+            <div class="path-step">
+              <div class="step-num active">2</div>
+              <div style="flex:1;">
+                <div class="step-title">Auth & Session Attacks</div>
+                <div class="step-desc">ATO chains, JWT, OAuth, 2FA bypass, session fixation</div>
+                <div class="step-tags"><span class="step-tag done">JWT Tool</span><span
+                    class="step-tag active">OAuth</span><span class="step-tag">2FA</span></div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div class="pr-wrap" style="width:70px;">
+                  <div class="pr-bar" data-w="72"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);margin-top:3px;">72%</div>
+              </div>
+            </div>
+            <div class="path-step" style="opacity:.6;">
+              <div class="step-num locked">3</div>
+              <div style="flex:1;">
+                <div class="step-title">Injection Techniques</div>
+                <div class="step-desc">SQLi, XSS, SSTI, SSRF, XML injection</div>
+                <div class="step-tags"><span class="step-tag">SQLmap</span><span class="step-tag">XSS Hunter</span>
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div class="pr-wrap" style="width:70px;">
+                  <div class="pr-bar" data-w="55"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);margin-top:3px;">55%</div>
+              </div>
+            </div>
+            <div class="path-step" style="opacity:.3;">
+              <div class="step-num locked">4</div>
+              <div style="flex:1;">
+                <div class="step-title">Business Logic & IDOR</div>
+                <div class="step-desc">IDOR chains, race conditions, price manipulation</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;"><span style="font-size:9px;color:var(--muted);">🔒
+                  Locked</span></div>
+            </div>
+            <div class="path-step" style="opacity:.3;border-bottom:none;">
+              <div class="step-num locked">5</div>
+              <div style="flex:1;">
+                <div class="step-title">Report Writing</div>
+                <div class="step-desc">HackerOne reports, CVSS scoring, PoC writing</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;"><span style="font-size:9px;color:var(--muted);">🔒
+                  Locked</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ATTACK NOTES ═══ -->
+      <div class="page" id="pg-notes">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:18px;font-weight:700;color:var(--text);">Attack Notes</div>
+          <button class="btn" style="font-size:11px;padding:6px 14px;"><i class="ti ti-plus"></i> New note</button>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="note">
+              <div class="note-hdr"><span class="note-title">anduril.com — CORS testing</span><span class="sev sev-h">In
+                  progress</span></div>
+              <div class="note-body">Found wildcard CORS on api.anduril.com. Null origin reflected with
+                credentials:true. Next: confirm exploit with iframe sandbox PoC. Check if authenticated API response
+                includes sensitive data.</div>
+              <div class="note-meta">Updated 2h ago · HackerOne private program</div>
+            </div>
+            <div class="note">
+              <div class="note-hdr"><span class="note-title">clearme.com — Subdomain takeover</span><span
+                  class="sev sev-c">Critical potential</span></div>
+              <div class="note-body">dev.clearme.com → UptimeRobot unclaimed. docs.clearme.com → Readme.io unclaimed.
+                Need to claim and build PoC page. ATO chain possible via password reset link delivery.</div>
+              <div class="note-meta">Updated 1d ago · HackerOne public</div>
+            </div>
+            <!-- empty state hint -->
+            <div
+              style="border:1px dashed var(--border2);border-radius:9px;padding:24px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;"
+              onmouseover="this.style.borderColor='var(--ac)';this.style.background='var(--ac3)'"
+              onmouseout="this.style.borderColor='var(--border2)';this.style.background=''"
+              onclick="showToast('New note created','ti-notes','var(--ac2)')">
+              <i class="ti ti-plus" style="font-size:20px;color:var(--faint);"></i>
+              <div style="font-size:11px;color:var(--faint);margin-top:6px;">Add new note</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-plus"></i> New note</div>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="form-row"><label>Target</label><input class="inp" placeholder="e.g. target.com"></div>
+              <div class="form-row"><label>Category</label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">
+                  <span class="sev sev-c" style="cursor:pointer;padding:5px 11px;transition:box-shadow .12s;"
+                    onclick="selectCat(this)">Auth</span>
+                  <span class="sev sev-h" style="cursor:pointer;padding:5px 11px;transition:box-shadow .12s;"
+                    onclick="selectCat(this)">IDOR</span>
+                  <span class="sev sev-m" style="cursor:pointer;padding:5px 11px;transition:box-shadow .12s;"
+                    onclick="selectCat(this)">CORS</span>
+                  <span class="sev sev-l" style="cursor:pointer;padding:5px 11px;transition:box-shadow .12s;"
+                    onclick="selectCat(this)">Recon</span>
+                </div>
+              </div>
+              <div class="form-row"><label>Notes</label><textarea class="inp" rows="4"
+                  placeholder="Steps, findings, next actions…" style="resize:none;"></textarea></div>
+              <button class="btn">Save note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ AI ASSISTANT ═══ -->
+      <div class="page" id="pg-ai">
+        <div>
+          <div style="font-size:18px;font-weight:700;color:var(--text);">AI Code Reviewer</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Upload your project files — AI reviews them for
+            security vulnerabilities, explains each one, and suggests fixes.</div>
+        </div>
+        <div class="two-col" style="align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+              <div class="card-hdr">
+                <div class="card-title"><i class="ti ti-upload"></i> Upload files</div>
+              </div>
+              <div class="card-body">
+                <div class="upload-zone">
+                  <i class="ti ti-file-code"></i>
+                  <div class="uz-title">Drop files or click to upload</div>
+                  <div class="uz-sub">.js .ts .py .php .java .go — max 20MB</div>
+                </div>
+                <div class="file-list">
+                  <div class="file-item"><i class="ti ti-file-type-js"></i><span class="file-name">auth.js</span><span
+                      class="file-size">14 KB</span><i class="ti ti-x file-rm"></i></div>
+                  <div class="file-item blocked-file"><i class="ti ti-file-type-php"></i><span
+                      class="file-name">upload.php</span><span class="file-size">8 KB</span><span
+                      class="blocked-badge">⚠ Risky</span></div>
+                  <div class="file-item"><i class="ti ti-file-type-py"></i><span
+                      class="file-name">api_views.py</span><span class="file-size">22 KB</span><i
+                      class="ti ti-x file-rm"></i></div>
+                </div>
+                <button class="review-btn"><i class="ti ti-robot"></i> Analyze 3 files for vulnerabilities</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="summary-grid">
+              <div class="summary-box">
+                <div class="summary-num" style="color:#f87171;">3</div>
+                <div class="summary-lbl">Critical</div>
+              </div>
+              <div class="summary-box">
+                <div class="summary-num" style="color:#fbbf24;">5</div>
+                <div class="summary-lbl">High</div>
+              </div>
+              <div class="summary-box">
+                <div class="summary-num" style="color:#34d399;">4</div>
+                <div class="summary-lbl">Medium</div>
+              </div>
+              <div class="summary-box">
+                <div class="summary-num" style="color:#60a5fa;">2</div>
+                <div class="summary-lbl">Low</div>
+              </div>
+            </div>
+            <div class="vuln-result">
+              <div class="vr-hdr">
+                <div class="vr-file"><i class="ti ti-file-type-js"></i>auth.js</div><span class="vr-count">3
+                  issues</span>
+              </div>
+              <div class="vr-body">
+                <div class="vuln-item">
+                  <div class="vi-top"><span class="sev sev-c">Critical</span><span class="vi-name">JWT None
+                      Algorithm</span><span class="vi-line">L42</span></div>
+                  <div class="vi-explain">Accepts alg:none allowing unsigned tokens. Attacker can forge any identity.
+                  </div>
+                  <div class="vi-fix-lbl"><i class="ti ti-check"></i> Fix</div>
+                  <div class="vi-fix">verify(token, secret, { algorithms: ['HS256'] })</div>
+                </div>
+                <div class="vuln-item">
+                  <div class="vi-top"><span class="sev sev-h">High</span><span class="vi-name">Secret in
+                      source</span><span class="vi-line">L7</span></div>
+                  <div class="vi-explain">Hardcoded JWT secret exposed. Move to environment variable.</div>
+                </div>
+              </div>
+            </div>
+            <div class="chain-card">
+              <div class="chain-name"><i class="ti ti-link"></i> Attack chain detected</div>
+              <div class="chain-desc">auth.js JWT None → upload.php RCE → Full account takeover. CVSS 9.8 Critical.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SETTINGS ═══ -->
+      <div class="page" id="pg-settings">
+        <div style="font-size:18px;font-weight:700;color:var(--text);">Settings</div>
+        <div class="settings-tabs">
+          <div class="stab on" onclick="switchTab(this,'tab-account')">Account</div>
+          <div class="stab" onclick="switchTab(this,'tab-security')">Security</div>
+          <div class="stab" onclick="switchTab(this,'tab-appearance')">Appearance</div>
+          <div class="stab" onclick="switchTab(this,'tab-notifications')">Notifications</div>
+        </div>
+
+        <div id="tab-account" class="two-col">
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-user"></i> Profile</div>
+            </div>
+            <div class="card-body">
+              <div
+                style="display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+                <div
+                  style="width:48px;height:48px;border-radius:50%;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;">
+                  AM</div>
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:var(--text);">Amir</div>
+                  <div style="font-size:11px;color:var(--muted);">Bug Bounty Hunter</div>
+                </div>
+                <button class="btn btn-ghost" style="margin-left:auto;font-size:11px;padding:5px 12px;">Change
+                  photo</button>
+              </div>
+              <div class="form-row"><label>Display name</label><input class="inp" value="Amir"></div>
+              <div class="form-row"><label>Email</label><input class="inp" value="amir@pentesthub.com"></div>
+              <div class="form-row"><label>New password</label><input class="inp" type="password"
+                  placeholder="Leave blank to keep current"></div>
+              <button class="btn">Save changes</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-alert-triangle"></i> Danger zone</div>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="danger-zone">
+                <div class="danger-title">Deactivate account</div>
+                <div class="danger-desc">Your account will be hidden and you won't be able to log in. You can reactivate
+                  it anytime.</div>
+                <button class="danger-btn">Deactivate account</button>
+              </div>
+              <div class="danger-zone">
+                <div class="danger-title">Delete account</div>
+                <div class="danger-desc">Permanently delete your account and all data. This cannot be undone.</div>
+                <button class="danger-btn">Delete account permanently</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-security" style="display:none;" class="two-col">
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-shield"></i> Security</div>
+            </div>
+            <div class="card-body">
+              <div class="set-row">
+                <div>
+                  <div class="set-name">Two-factor authentication</div>
+                  <div class="set-desc">Protect your account with an authenticator app</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;"><span
+                    style="font-size:10px;color:var(--red);font-weight:600;" id="2fa-lbl">Off</span>
+                  <div class="toggle off" id="tog-2fa">
+                    <div class="toggle-knob"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="set-row">
+                <div>
+                  <div class="set-name">Login notifications</div>
+                  <div class="set-desc">Get emailed when a new device logs in</div>
+                </div>
+                <div class="toggle on">
+                  <div class="toggle-knob"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-devices"></i> Active sessions</div><span class="card-action"
+                onclick="showToast('All sessions revoked','ti-x','var(--red)')">Revoke all</span>
+            </div>
+            <div class="card-body">
+              <div class="session-item">
+                <div class="session-icon"><i class="ti ti-device-laptop"></i></div>
+                <div style="flex:1;">
+                  <div class="session-name">Chrome — Cairo, EG</div>
+                  <div class="session-meta">Active now</div>
+                </div><span class="session-cur">Current</span>
+              </div>
+              <div class="session-item">
+                <div class="session-icon"><i class="ti ti-device-mobile"></i></div>
+                <div style="flex:1;">
+                  <div class="session-name">Safari iPhone — Cairo, EG</div>
+                  <div class="session-meta">2 hours ago</div>
+                </div><button class="danger-btn" style="font-size:9px;padding:3px 8px;">Revoke</button>
+              </div>
+              <div class="session-item">
+                <div class="session-icon"><i class="ti ti-device-laptop"></i></div>
+                <div style="flex:1;">
+                  <div class="session-name">Firefox — Alexandria, EG</div>
+                  <div class="session-meta">3 days ago</div>
+                </div><button class="danger-btn" style="font-size:9px;padding:3px 8px;">Revoke</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-appearance" style="display:none;flex-direction:column;gap:12px;">
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-palette"></i> Theme</div>
+            </div>
+            <div class="card-body">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Choose a color theme for the entire
+                interface.</div>
+              <div class="theme-grid">
+                <div class="theme-opt on" onclick="applyThemeByName('dark',this)" style="background:#09090f;">
+                  <div class="theme-check"><i class="ti ti-check"></i></div>
+                  <div class="theme-swatch" style="background:linear-gradient(135deg,#1a1b27,#7c6bff);"></div>
+                  <div style="font-size:11px;color:#e2e4f0;font-weight:600;">Dark</div>
+                  <div style="font-size:9px;color:#5a5e7a;margin-top:2px;">Default</div>
+                </div>
+                <div class="theme-opt" onclick="applyThemeByName('carbon',this)" style="background:#0b0d14;">
+                  <div class="theme-check"><i class="ti ti-check"></i></div>
+                  <div class="theme-swatch" style="background:linear-gradient(135deg,#1a1f30,#818cf8);"></div>
+                  <div style="font-size:11px;color:#e8eaf6;font-weight:600;">Carbon</div>
+                  <div style="font-size:9px;color:#5c6080;margin-top:2px;">Indigo</div>
+                </div>
+                <div class="theme-opt" onclick="applyThemeByName('slate',this)" style="background:#0f172a;">
+                  <div class="theme-check"><i class="ti ti-check"></i></div>
+                  <div class="theme-swatch" style="background:linear-gradient(135deg,#1e2a4a,#38bdf8);"></div>
+                  <div style="font-size:11px;color:#e2e8f0;font-weight:600;">Slate</div>
+                  <div style="font-size:9px;color:#64748b;margin-top:2px;">Blue</div>
+                </div>
+                <div class="theme-opt" onclick="applyThemeByName('light',this)"
+                  style="background:#f8fafc;border:1px solid #e2e8f0;">
+                  <div class="theme-check" style="background:#6366f1;"><i class="ti ti-check"></i></div>
+                  <div class="theme-swatch" style="background:linear-gradient(135deg,#e0e7ff,#6366f1);"></div>
+                  <div style="font-size:11px;color:#1e293b;font-weight:600;">Light</div>
+                  <div style="font-size:9px;color:#94a3b8;margin-top:2px;">Clean</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-notifications" style="display:none;">
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title"><i class="ti ti-bell"></i> Notifications</div>
+            </div>
+            <div class="card-body">
+              <div class="set-row">
+                <div>
+                  <div class="set-name">Email notifications</div>
+                  <div class="set-desc">Checklist updates, new CTF flags</div>
+                </div>
+                <div class="toggle on">
+                  <div class="toggle-knob"></div>
+                </div>
+              </div>
+              <div class="set-row">
+                <div>
+                  <div class="set-name">Streak reminders</div>
+                  <div class="set-desc">Daily reminder to keep your streak</div>
+                </div>
+                <div class="toggle on">
+                  <div class="toggle-knob"></div>
+                </div>
+              </div>
+              <div class="set-row">
+                <div>
+                  <div class="set-name">New vulnerability alerts</div>
+                  <div class="set-desc">When new vulns are added to checklists</div>
+                </div>
+                <div class="toggle off">
+                  <div class="toggle-knob"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end center -->
+  </div><!-- end layout -->
+
+  <div class="toast" id="toast"><i class="ti ti-check" id="toast-icon"></i><span id="toast-msg">Done</span></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

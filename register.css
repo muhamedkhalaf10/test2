@@ -1,0 +1,171 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#09090f;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    width:1100px;
+    display:grid;
+    grid-template-columns:1fr 450px;
+    background:#0f1018;
+    border:1px solid #1e2030;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.left-panel{
+    padding:60px;
+    background:linear-gradient(
+        135deg,
+        #14151f,
+        #1a1840
+    );
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:50px;
+}
+
+.logo i{
+    color:#7c6bff;
+    font-size:30px;
+}
+
+.logo h1{
+    font-size:26px;
+}
+
+.left-panel h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.left-panel p{
+    color:#a0a0b5;
+    line-height:1.7;
+    margin-bottom:40px;
+}
+
+.features{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.features div{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.features i{
+    color:#7c6bff;
+}
+
+.login-card{
+    background:#14151f;
+    padding:50px;
+}
+
+.login-card h2{
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#a0a0b5;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    background:#0f1018;
+    border:1px solid #252840;
+    border-radius:10px;
+    color:white;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#7c6bff;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+.options a{
+    color:#a89fff;
+    text-decoration:none;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+form button{
+    background:#7c6bff;
+    color:white;
+    font-weight:600;
+}
+
+.divider{
+    text-align:center;
+    margin:25px 0;
+    color:#777;
+}
+
+.google-btn{
+    background:#0f1018;
+    border:1px solid #252840;
+    color:white;
+}
+
+.signup{
+    text-align:center;
+    margin-top:25px;
+    color:#888;
+}
+
+.signup a{
+    color:#a89fff;
+    text-decoration:none;
+}
+
+@media(max-width:900px){
+
+    .container{
+        width:95%;
+        grid-template-columns:1fr;
+    }
+
+    .left-panel{
+        display:none;
+    }
+}
